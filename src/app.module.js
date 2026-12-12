@@ -28,6 +28,5 @@ Module({
   providers: [
     { provide: AuthService, useFactory: (users, jwt, config) => new AuthService(users, jwt, config), inject: [UsersService, JwtService, ConfigService] },
     { provide: JwtAuthGuard, useFactory: (jwt, users) => new JwtAuthGuard(jwt, users), inject: [JwtService, UsersService] },
-    { provide: AuthController, useFactory: (auth) => new AuthController(auth), inject: [AuthService] },
   ],
 })(AppModule);

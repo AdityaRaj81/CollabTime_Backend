@@ -1,4 +1,4 @@
-import { Prop, SchemaFactory } from '@nestjs/mongoose';
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 
 export const UserRole = Object.freeze({ CREATOR: 'CREATOR', BRAND: 'BRAND', ADMIN: 'ADMIN' });
 export const AccountStatus = Object.freeze({
@@ -17,8 +17,8 @@ export class User {
 }
 
 Prop({ type: String, required: true, trim: true, minlength: 2, maxlength: 120 })(User.prototype, 'fullName');
-Prop({ type: String, lowercase: true, trim: true, sparse: true, unique: true })(User.prototype, 'email');
-Prop({ type: String, trim: true, sparse: true, unique: true })(User.prototype, 'phoneNumber');
+Prop({ type: String, lowercase: true, trim: true })(User.prototype, 'email');
+Prop({ type: String, trim: true })(User.prototype, 'phoneNumber');
 Prop({ type: String, required: true, select: false })(User.prototype, 'passwordHash');
 Prop({ type: String, enum: Object.values(UserRole), default: UserRole.CREATOR })(User.prototype, 'role');
 Prop({ type: String, enum: Object.values(AccountStatus), default: AccountStatus.PENDING_VERIFICATION })(User.prototype, 'accountStatus');
@@ -29,6 +29,7 @@ Prop({ type: String, select: false })(User.prototype, 'emailVerificationTokenHas
 Prop({ type: Date, select: false })(User.prototype, 'emailVerificationExpiresAt');
 Prop({ type: String, select: false })(User.prototype, 'refreshTokenHash');
 
+Schema()(User);
 export const UserSchema = SchemaFactory.createForClass(User);
 UserSchema.set('timestamps', true);
 UserSchema.index({ email: 1 }, { unique: true, sparse: true });

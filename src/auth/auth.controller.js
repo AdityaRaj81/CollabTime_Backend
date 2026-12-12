@@ -1,8 +1,9 @@
-import { BadRequestException, Injectable, UseGuards } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable, UseGuards } from '@nestjs/common';
 import { ThrottlerGuard } from '@nestjs/throttler';
 import { success } from '../common/response.js';
 import { decorateBody, decorateController, decorateMethodGuard, decoratePost, decorateRequest, decorateResponse } from '../common/decorators.js';
 import { JwtAuthGuard } from './auth.guard.js';
+import { AuthService } from './auth.service.js';
 
 export class AuthController {
   constructor(authService) { this.authService = authService; }
@@ -32,6 +33,7 @@ export class AuthController {
     return success('Logout successful');
   }
 }
+Inject(AuthService)(AuthController, undefined, 0);
 Injectable()(AuthController);
 UseGuards(ThrottlerGuard)(AuthController);
 decorateController(AuthController, 'api/v1/auth');
